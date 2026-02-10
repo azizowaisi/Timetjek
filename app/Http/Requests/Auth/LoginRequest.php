@@ -27,13 +27,25 @@ class LoginRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'personal_identity_number' => ['required', 'string'],
+            'login' => ['required', 'string'],
             'password' => ['required', 'string'],
         ];
     }
 
     /**
+     * Prepare the data for validation (accept 'login' or legacy 'personal_identity_number').
+     */
+    protected function prepareForValidation(): void
+    {
+        $login = $this->input('login') ?? $this->input('personal_identity_number');
+        if ($login !== null) {
+            $this->merge(['login' => is_string($login) ? trim($login) : $login]);
+        }
+    }
+
+    /**
      * Attempt to authenticate the request's credentials.
+     * Login accepts either email or personal identity number.
      *
      * @throws \Illuminate\Validation\ValidationException
      */
@@ -41,13 +53,16 @@ class LoginRequest extends FormRequest
     {
         $this->ensureIsNotRateLimited();
 
-        $user = \App\Models\User::where('personal_identity_number', $this->input('personal_identity_number'))->first();
+        $login = trim((string) $this->input('login'));
+        $user = \App\Models\User::where('email', $login)
+            ->orWhere('personal_identity_number', $login)
+            ->first();
 
         if (! $user || ! \Illuminate\Support\Facades\Hash::check($this->input('password'), $user->password)) {
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([
-                'personal_identity_number' => trans('auth.failed'),
+                'login' => trans('auth.failed'),
             ]);
         }
 
@@ -71,7 +86,7 @@ class LoginRequest extends FormRequest
         $seconds = RateLimiter::availableIn($this->throttleKey());
 
         throw ValidationException::withMessages([
-            'personal_identity_number' => trans('auth.throttle', [
+            'login' => trans('auth.throttle', [
                 'seconds' => $seconds,
                 'minutes' => ceil($seconds / 60),
             ]),
@@ -83,6 +98,6 @@ class LoginRequest extends FormRequest
      */
     public function throttleKey(): string
     {
-        return Str::transliterate(Str::lower($this->string('personal_identity_number')).'|'.$this->ip());
+        return Str::transliterate(Str::lower($this->string('login')).'|'.$this->ip());
     }
 }

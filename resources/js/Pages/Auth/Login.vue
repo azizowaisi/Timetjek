@@ -13,7 +13,7 @@ defineProps<{
 }>();
 
 const form = useForm({
-    personal_identity_number: '',
+    login: '',
     password: '',
     remember: false,
 });
@@ -37,20 +37,20 @@ const submit = () => {
 
         <form @submit.prevent="submit">
             <div>
-                <InputLabel for="personal_identity_number" value="Personal identity number" />
+                <InputLabel for="login" value="Email or personal identity number" />
 
                 <TextInput
-                    id="personal_identity_number"
+                    id="login"
                     type="text"
                     class="mt-1 block w-full"
-                    v-model="form.personal_identity_number"
+                    v-model="form.login"
                     required
                     autofocus
                     autocomplete="username"
-                    placeholder="e.g. 900101-1234"
+                    placeholder="e.g. you@example.com or 900101-1234"
                 />
 
-                <InputError class="mt-2" :message="form.errors.personal_identity_number" />
+                <InputError class="mt-2" :message="form.errors.login" />
             </div>
 
             <div class="mt-4">

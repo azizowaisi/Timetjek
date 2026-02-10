@@ -26,7 +26,7 @@ class ProfileUpdateRequest extends FormRequest
                 Rule::unique(User::class)->ignore($this->user()->id),
             ],
             'personal_identity_number' => [
-                'required',
+                'nullable',
                 'string',
                 'max:20',
                 Rule::unique(User::class)->ignore($this->user()->id),

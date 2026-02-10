@@ -51,7 +51,7 @@ class ProfileController extends Controller
         if (isset($validated['personal_identity_number'])) {
             $user->personal_identity_number = $validated['personal_identity_number'];
         }
-        if (! empty($validated['password'])) {
+        if (isset($validated['password']) && ! empty($validated['password'])) {
             $user->password = Hash::make($validated['password']);
         }
 

@@ -17,7 +17,7 @@ class TimeEntryOverlapValidator
         ?Carbon $clockOut,
         ?int $excludeEntryId = null
     ): bool {
-        $end = $clockOut ?? Carbon::maxValue();
+        $end = $clockOut ?? Carbon::create(9999, 12, 31, 23, 59, 59);
         $query = TimeEntry::where('user_id', $userId)
             ->where('clock_in', '<', $end)
             ->where(function ($q) use ($clockIn) {

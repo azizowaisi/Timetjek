@@ -57,14 +57,13 @@ const form = useForm({
             </div>
 
             <div>
-                <InputLabel for="personal_identity_number" value="Personal identity number" />
+                <InputLabel for="personal_identity_number" value="Personal identity number (optional)" />
 
                 <TextInput
                     id="personal_identity_number"
                     type="text"
                     class="mt-1 block w-full"
                     v-model="form.personal_identity_number"
-                    required
                     autocomplete="username"
                     placeholder="e.g. 900101-1234"
                 />

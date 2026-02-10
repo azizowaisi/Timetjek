@@ -37,13 +37,20 @@ class TimeEntryController extends Controller
             ], 422);
         }
 
+        $clockIn = Carbon::now();
+        if (TimeEntryOverlapValidator::hasOverlap($user->id, $clockIn, null)) {
+            return response()->json([
+                'message' => 'This time would overlap with an existing entry. Choose a different time or edit existing entries first.',
+            ], 422);
+        }
+
         $validated = $request->validate([
             'gps_lat' => ['nullable', 'numeric', 'between:-90,90'],
             'gps_lng' => ['nullable', 'numeric', 'between:-180,180'],
         ]);
 
         $entry = $user->timeEntries()->create([
-            'clock_in' => now(),
+            'clock_in' => $clockIn,
             'clock_out' => null,
             'gps_lat' => $validated['gps_lat'] ?? null,
             'gps_lng' => $validated['gps_lng'] ?? null,

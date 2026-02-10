@@ -34,6 +34,9 @@ class ProfileController extends Controller
         if (($request->user()->email ?? '') === '') {
             $request->user()->email = null;
         }
+        if (($request->user()->personal_identity_number ?? '') === '') {
+            $request->user()->personal_identity_number = null;
+        }
         if ($request->user()->isDirty('email')) {
             $request->user()->email_verified_at = null;
         }
