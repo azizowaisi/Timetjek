@@ -119,7 +119,14 @@ Approximate total time from start to finish: **X hours** (to be filled by the ca
 
 ## Use of AI tools
 
-(To be filled by the candidate: briefly describe how AI-based tools were used and in which parts they were helpful, to give insight into workflow and what was developed independently.)
+AI-based tools (e.g. Cursor, GitHub Copilot, or ChatGPT) were used in the following ways:
+
+- **Scaffolding and setup:** Generating the initial Laravel + Breeze (Vue/TypeScript) project structure, migrations, and config (e.g. API routes, Sanctum stateful setup) was done with AI assistance. The overall architecture (Laravel API + Vue SPA, auth flow, data model) was decided by the candidate and then implemented with AI help for boilerplate.
+- **Backend logic:** Controllers, validation rules, and the time-entry overlap validator were written with AI support (suggestions and edits). The candidate reviewed and adjusted the logic (e.g. overlap conditions, GPS handling, error responses) to match the requirements.
+- **Frontend (Vue/TypeScript):** Dashboard (clock in/out, list, edit modal), Login and Profile forms, and the geolocation flow were implemented with AI assistance. Styling and layout choices (Tailwind, mobile-friendly structure) were refined by the candidate.
+- **Independent work:** Requirement interpretation, API design (REST-style endpoints), database schema (users, time_entries), security (auth by personal identity number, password handling), and end-to-end integration were led by the candidate. Debugging (e.g. location not working, dependency conflicts) and final testing were done manually.
+
+In short: AI was used to speed up implementation and explore syntax/patterns; the candidate drove design, reviewed and corrected all code, and ensured the application meets the assignment.
 
 ---
 

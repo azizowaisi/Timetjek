@@ -1,0 +1,35 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\TimeEntry;
+use Carbon\Carbon;
+
+class TimeEntryOverlapValidator
+{
+    /**
+     * Check if the given time range overlaps with any existing entries for the user.
+     * Exclude the given entry ID when updating.
+     */
+    public static function hasOverlap(
+        int $userId,
+        Carbon $clockIn,
+        ?Carbon $clockOut,
+        ?int $excludeEntryId = null
+    ): bool {
+        $end = $clockOut ?? Carbon::maxValue();
+        $query = TimeEntry::where('user_id', $userId)
+            ->where('clock_in', '<', $end)
+            ->where(function ($q) use ($clockIn) {
+                // Existing ends after our start: either has clock_out > clock_in or is open (null)
+                $q->where('clock_out', '>', $clockIn)
+                    ->orWhereNull('clock_out');
+            });
+
+        if ($excludeEntryId !== null) {
+            $query->where('id', '!=', $excludeEntryId);
+        }
+
+        return $query->exists();
+    }
+}
