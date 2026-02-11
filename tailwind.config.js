@@ -13,7 +13,16 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                sans: ['Inter', ...defaultTheme.fontFamily.sans],
+            },
+            colors: {
+                timetjek: {
+                    primary: '#1a75b5',
+                    'primary-dark': '#1a75b5',
+                    'primary-light': '#1a75b5',
+                    dark: '#0f172a',
+                    muted: '#64748b',
+                },
             },
         },
     },

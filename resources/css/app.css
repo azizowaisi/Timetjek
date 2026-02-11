@@ -1,3 +1,21 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Timetjek-style overrides */
+@layer base {
+    body {
+        @apply antialiased text-timetjek-dark;
+    }
+}
+@layer components {
+    .btn-timetjek {
+        @apply inline-flex items-center justify-center rounded-lg px-6 py-3 text-base font-semibold text-white shadow-sm transition focus:outline-none focus:ring-2 focus:ring-offset-2;
+    }
+    .btn-timetjek-primary {
+        @apply btn-timetjek bg-timetjek-primary hover:bg-timetjek-primary-dark focus:ring-timetjek-primary;
+    }
+    .btn-timetjek-outline {
+        @apply btn-timetjek border-2 border-timetjek-primary bg-transparent text-timetjek-primary hover:bg-timetjek-primary hover:text-white focus:ring-timetjek-primary;
+    }
+}

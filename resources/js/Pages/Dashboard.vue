@@ -222,8 +222,8 @@ onMounted(fetchEntries);
 
     <AuthenticatedLayout>
         <template #header>
-            <h2 class="text-xl font-semibold leading-tight text-gray-800">
-                Time registration
+            <h2 class="text-xl font-semibold leading-tight text-slate-900">
+                Tidrapportering
             </h2>
         </template>
 
@@ -245,15 +245,15 @@ onMounted(fetchEntries);
 
                 <!-- Status & Clock In/Out -->
                 <div
-                    class="overflow-hidden bg-white shadow-sm sm:rounded-lg"
+                    class="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm"
                 >
                     <div class="p-6">
                         <div
                             class="mb-4 rounded-lg p-4"
                             :class="
                                 isClockedIn
-                                    ? 'bg-green-50 text-green-800'
-                                    : 'bg-gray-100 text-gray-700'
+                                    ? 'bg-[#1a75b5]/10 text-[#1a75b5]'
+                                    : 'bg-slate-100 text-slate-700'
                             "
                         >
                             <p class="font-medium">
@@ -291,8 +291,8 @@ onMounted(fetchEntries);
                             :disabled="clockLoading"
                             :class="{
                                 'opacity-75': clockLoading,
-                                'bg-green-600 hover:bg-green-700':
-                                    isClockedIn,
+                                'bg-[#1a75b5] hover:bg-[#1a75b5]/90': !isClockedIn,
+                                'bg-red-600 hover:bg-red-700': isClockedIn,
                             }"
                             class="w-full py-3 text-base sm:w-auto"
                             @click="
@@ -313,28 +313,28 @@ onMounted(fetchEntries);
                 </div>
 
                 <!-- Entries list -->
-                <div class="mt-6 overflow-hidden bg-white shadow-sm sm:rounded-lg">
+                <div class="mt-6 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
                     <div class="px-4 py-4 sm:px-6">
-                        <h3 class="text-lg font-medium text-gray-900">
-                            Your entries
+                        <h3 class="text-lg font-medium text-slate-900">
+                            Dina registreringar
                         </h3>
                     </div>
-                    <div class="border-t border-gray-200">
+                    <div class="border-t border-slate-200">
                         <div
                             v-if="loading"
-                            class="p-6 text-center text-gray-500"
+                            class="p-6 text-center text-slate-500"
                         >
-                            Loading…
+                            Laddar…
                         </div>
                         <div
                             v-else-if="entries.length === 0"
-                            class="p-6 text-center text-gray-500"
+                            class="p-6 text-center text-slate-500"
                         >
-                            No time entries yet.
+                            Inga tidregistreringar än.
                         </div>
                         <ul
                             v-else
-                            class="divide-y divide-gray-200"
+                            class="divide-y divide-slate-200"
                         >
                             <li
                                 v-for="entry in entries"
@@ -342,10 +342,10 @@ onMounted(fetchEntries);
                                 class="flex flex-col gap-2 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6"
                             >
                                 <div class="min-w-0 flex-1">
-                                    <p class="font-medium text-gray-900">
+                                    <p class="font-medium text-slate-900">
                                         {{ formatDate(entry.clock_in) }}
                                     </p>
-                                    <p class="text-sm text-gray-500">
+                                    <p class="text-sm text-slate-500">
                                         {{ formatTime(entry.clock_in) }}
                                         –
                                         {{
@@ -373,7 +373,7 @@ onMounted(fetchEntries);
                                         class="text-sm"
                                         @click="openEdit(entry)"
                                     >
-                                        Edit
+                                        Redigera
                                     </SecondaryButton>
                                 </div>
                             </li>
@@ -395,7 +395,7 @@ onMounted(fetchEntries);
                 class="flex min-h-screen items-end justify-center px-4 pb-20 pt-4 text-center sm:block sm:p-0"
             >
                 <div
-                    class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity"
+                    class="fixed inset-0 bg-slate-500/75 transition-opacity"
                     aria-hidden="true"
                     @click="closeEdit"
                 />
@@ -410,62 +410,62 @@ onMounted(fetchEntries);
                     <div class="bg-white px-4 pb-4 pt-5 sm:p-6 sm:pb-4">
                         <h3
                             id="modal-title"
-                            class="text-lg font-medium leading-6 text-gray-900"
+                            class="text-lg font-medium leading-6 text-slate-900"
                         >
-                            Edit time entry
+                            Redigera tidregistrering
                         </h3>
                         <div class="mt-4 space-y-4">
                             <div
                                 v-if="editError"
-                                class="rounded-md bg-red-50 p-3 text-sm text-red-700"
+                                class="rounded-lg bg-red-50 p-3 text-sm text-red-700"
                             >
                                 {{ editError }}
                             </div>
                             <div>
                                 <label
                                     for="edit-clock-in"
-                                    class="block text-sm font-medium text-gray-700"
+                                    class="block text-sm font-medium text-slate-700"
                                 >
-                                    Clock in
+                                    Stämpla in
                                 </label>
                                 <input
                                     id="edit-clock-in"
                                     v-model="editForm.clock_in"
                                     type="datetime-local"
-                                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                                    class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm focus:border-[#1a75b5] focus:ring-[#1a75b5] sm:text-sm"
                                 />
                             </div>
                             <div>
                                 <label
                                     for="edit-clock-out"
-                                    class="block text-sm font-medium text-gray-700"
+                                    class="block text-sm font-medium text-slate-700"
                                 >
-                                    Clock out
+                                    Stämpla ut
                                 </label>
                                 <input
                                     id="edit-clock-out"
                                     v-model="editForm.clock_out"
                                     type="datetime-local"
-                                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                                    class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm focus:border-[#1a75b5] focus:ring-[#1a75b5] sm:text-sm"
                                 />
                             </div>
                         </div>
                     </div>
                     <div
-                        class="bg-gray-50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6"
+                        class="bg-slate-50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6"
                     >
                         <PrimaryButton
                             class="w-full sm:ml-3 sm:w-auto"
                             :disabled="editSaving"
                             @click="saveEdit"
                         >
-                            {{ editSaving ? 'Saving…' : 'Save' }}
+                            {{ editSaving ? 'Sparar…' : 'Spara' }}
                         </PrimaryButton>
                         <SecondaryButton
                             class="mt-3 w-full sm:mt-0 sm:w-auto"
                             @click="closeEdit"
                         >
-                            Cancel
+                            Avbryt
                         </SecondaryButton>
                     </div>
                 </div>

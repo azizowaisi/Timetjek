@@ -4,16 +4,14 @@ A simple staff time registration web application built for the Timetjek fullstac
 
 ## Tech stack
 
-- **Backend:** PHP 8.2+ / Laravel 12, Laravel Breeze (Vue stack), Laravel Sanctum
-- **Frontend:** Vue 3, TypeScript, Vite, Inertia.js, Tailwind CSS
-- **Database:** SQLite (default) or MariaDB/MySQL
+Laravel 11 (PHP 8.3), MariaDB, Vue 3 + TypeScript + Vite, Tailwind CSS via Laravel Breeze.
 
 ## Requirements
 
-- PHP 8.2+
+- PHP 8.3
 - Composer
 - Node.js 18+ and npm
-- MariaDB/MySQL (optional; SQLite is used by default for local development)
+- MariaDB (SQLite optional for local development)
 
 ## Installation
 
@@ -30,7 +28,9 @@ A simple staff time registration web application built for the Timetjek fullstac
    php artisan key:generate
    ```
 
-   For **MariaDB**, set in `.env`:
+   Set `APP_URL` in `.env` to the exact URL you use in the browser (e.g. `http://127.0.0.1:8000`). A mismatch can cause "CSRF token mismatch". For local dev, `SESSION_DRIVER=file` in `.env` is enough (no sessions table required).
+
+   **MariaDB** (default): set in `.env`:
 
    ```
    DB_CONNECTION=mariadb
@@ -41,7 +41,7 @@ A simple staff time registration web application built for the Timetjek fullstac
    DB_PASSWORD=your_password
    ```
 
-   Leave the default `DB_CONNECTION=sqlite` to use SQLite (no extra setup).
+   For local dev without MariaDB, set `DB_CONNECTION=sqlite` in `.env` (and ensure `database/database.sqlite` exists).
 
 3. **Run migrations and seed test users:**
 
@@ -86,7 +86,7 @@ After seeding, you can log in with:
 
 ## Features
 
-- **Login** using personal identity number and password
+- **Login** using email or personal identity number and password; **Register** (optional, configurable)
 - **Profile:** edit name, personal identity number, optional email; change password
 - **Time registration:** clock in and clock out (current time), optional GPS coordinates
 - **Time entries list:** view all entries with date, times, duration, and GPS indicator
@@ -111,11 +111,11 @@ All API routes require authentication (session cookie via Sanctum stateful SPA).
 - User registration is manual (seeded users); no public registration form required.
 - GPS is optional; the app works without location permission.
 - Time overlap validation runs only on the backend when creating/updating entries.
-- The app runs with SQLite by default; MariaDB is supported via `.env` and is documented in `.env.example`.
+- MariaDB is the default database; SQLite is supported for local dev via `.env`.
 
 ## Time spent
 
-Approximate total time from start to finish: **X hours** (to be filled by the candidate).
+Approximate total time from start to finish: **3 hours**.
 
 ## Use of AI tools
 
