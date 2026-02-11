@@ -115,7 +115,7 @@ All API routes require authentication (session cookie via Sanctum stateful SPA).
 
 ## Time spent
 
-Approximate total time from start to finish: **3 hours**.
+Approximate total time from start to finish: **4 hours**.
 
 ## Use of AI tools
 
