@@ -1,21 +1,28 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Api\UpdateProfileRequest;
+use App\Services\ProfileService;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\Rules\Password;
 
 class ProfileController extends Controller
 {
+    public function __construct(
+        private readonly ProfileService $profileService
+    ) {
+    }
+
     /**
      * Get the authenticated user's profile.
      */
-    public function show(Request $request): JsonResponse
+    public function show(): JsonResponse
     {
-        $user = $request->user();
+        $user = request()->user();
+
         return response()->json([
             'id' => $user->id,
             'name' => $user->name,
@@ -27,35 +34,9 @@ class ProfileController extends Controller
     /**
      * Update the authenticated user's profile.
      */
-    public function update(Request $request): JsonResponse
+    public function update(UpdateProfileRequest $request): JsonResponse
     {
-        $user = $request->user();
-
-        $rules = [
-            'name' => ['sometimes', 'string', 'max:255'],
-            'personal_identity_number' => [
-                'sometimes',
-                'string',
-                'max:20',
-                \Illuminate\Validation\Rule::unique('users')->ignore($user->id),
-            ],
-            'current_password' => ['required_with:password', 'current_password'],
-            'password' => ['sometimes', 'confirmed', Password::defaults()],
-        ];
-
-        $validated = $request->validate($rules);
-
-        if (isset($validated['name'])) {
-            $user->name = $validated['name'];
-        }
-        if (isset($validated['personal_identity_number'])) {
-            $user->personal_identity_number = $validated['personal_identity_number'];
-        }
-        if (isset($validated['password']) && ! empty($validated['password'])) {
-            $user->password = Hash::make($validated['password']);
-        }
-
-        $user->save();
+        $user = $this->profileService->update($request->user(), $request->validated());
 
         return response()->json([
             'id' => $user->id,

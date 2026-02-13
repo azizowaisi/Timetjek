@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Services;
 
 use App\Models\TimeEntry;
@@ -11,7 +13,7 @@ class TimeEntryOverlapValidator
      * Check if the given time range overlaps with any existing entries for the user.
      * Exclude the given entry ID when updating.
      */
-    public static function hasOverlap(
+    public function hasOverlap(
         int $userId,
         Carbon $clockIn,
         ?Carbon $clockOut,

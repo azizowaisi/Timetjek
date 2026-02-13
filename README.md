@@ -75,6 +75,16 @@ Laravel 11 (PHP 8.3), MariaDB, Vue 3 + TypeScript + Vite, Tailwind CSS via Larav
 
 3. Open **http://localhost:8000** in your browser.
 
+## Testing
+
+Run the test suite (uses SQLite in-memory by default):
+
+```bash
+php artisan test
+```
+
+See `docs/CODE_REVIEW.md` for a senior-level code review and target architecture.
+
 ## Test user credentials
 
 After seeding, you can log in with:
